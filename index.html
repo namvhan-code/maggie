@@ -19,53 +19,30 @@
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-15px) rotate(10deg); }
         }
-        @keyframes float-left-right {
-            0%, 100% { transform: translateX(0px) rotate(0deg); }
-            50% { transform: translateX(15px) rotate(-10deg); }
-        }
         @keyframes pulse-soft {
             0%, 100% { transform: scale(1); opacity: 0.8; }
             50% { transform: scale(1.1); opacity: 1; }
         }
-        @keyframes spin-slow { 100% { transform: rotate(360deg); } }
-
         @keyframes dash-animation {
             from { stroke-dashoffset: 0; }
             to { stroke-dashoffset: -24; }
         }
-        .animate-dash {
-            animation: dash-animation 1s linear infinite;
-        }
-
-        .anim-float-1 { animation: float-up-down 4s ease-in-out infinite; }
-        .anim-float-2 { animation: float-up-down 5s ease-in-out infinite 1.5s; }
-        .anim-float-3 { animation: float-left-right 6s ease-in-out infinite; }
-        .anim-float-4 { animation: float-left-right 4.5s ease-in-out infinite 2s; }
+        .animate-dash { animation: dash-animation 1s linear infinite; }
+        .anim-float { animation: float-up-down 4s ease-in-out infinite; }
         .anim-pulse { animation: pulse-soft 3s ease-in-out infinite; }
-        .anim-spin { animation: spin-slow 8s linear infinite; }
 
         .glass-card {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 1);
-            box-shadow: 0 20px 50px -10px rgba(16, 185, 129, 0.15), 
-                        inset 0 2px 10px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px -10px rgba(16, 185, 129, 0.15);
         }
 
         .virtual-card {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .virtual-card:hover {
-            transform: translateY(-4px);
-        }
-        .virtual-card:active {
-            transform: translateY(2px) scale(0.98);
-        }
-        
-        ::-webkit-scrollbar {
-            width: 0px;
-        }
+        .virtual-card:hover { transform: translateY(-4px); }
+        ::-webkit-scrollbar { width: 0px; }
     </style>
     
     <script>
@@ -73,54 +50,64 @@
             theme: {
                 extend: {
                     colors: {
-                        yellow: {
-                            400: '#facc15',
-                            500: '#eab308',
-                        },
-                        green: {
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                        }
+                        yellow: { 400: '#facc15', 500: '#eab308' },
+                        green: { 400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d' }
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="flex flex-col items-center py-6 px-4 text-green-800 relative overflow-x-hidden">
+<body class="flex flex-col items-center py-6 px-4 text-green-800">
 
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <svg class="absolute top-[5%] left-[10%] w-8 h-8 text-green-300 anim-float-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-        <svg class="absolute top-[10%] right-[8%] w-10 h-10 text-yellow-400 anim-float-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-    </div>
-
-    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-green-600/95 backdrop-blur-sm text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-50 flex items-center gap-2 font-medium text-sm border border-green-400">
+    <div id="toast" class="fixed bottom-8 bg-green-600 text-white px-6 py-3 rounded-full shadow-xl opacity-0 transition-opacity duration-300 z-50">
         คัดลอกเลขบัญชีแล้ว
     </div>
 
-    <div class="max-w-[420px] w-full relative z-10 space-y-5 pb-10">
-        
-        <div class="text-center pt-2 pb-2 relative">
-            <h1 class="text-2xl font-bold tracking-tight text-green-600 flex items-center justify-center gap-2">
-                MAGGIE
-            </h1>
-            <p class="text-sm font-medium text-green-500 mt-1">Payment & Checkout</p>
+    <div class="max-w-[420px] w-full space-y-5 pb-10">
+        <div class="text-center">
+            <h1 class="text-2xl font-bold text-green-600">MAGGIE</h1>
+            <p class="text-sm font-medium text-green-500">Payment & Checkout</p>
         </div>
 
-        <div class="glass-card rounded-[40px] p-3 relative z-10">
-            <div class="relative p-2 rounded-[36px] z-10">
-                <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="34" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="12 12" stroke-linecap="round" class="animate-dash" />
-                </svg>
-                <div class="rounded-[28px] overflow-hidden relative shadow-sm border-[4px] border-white">
-                    <img src="265691db-7c48-437a-a747-6e512747933a.jfif" alt="บัญชี MAGGIE" class="w-full h-auto object-cover">
-                </div>
+        <div class="glass-card rounded-[40px] p-3">
+            <div class="rounded-[28px] overflow-hidden border-[4px] border-white shadow-sm">
+                <img src="265691db-7c48-437a-a747-6e512747933a.jfif" alt="QR" class="w-full">
             </div>
 
-            <div class="p-4 pt-6 space-y-5">
-                <div class="text-center space-y-3">
-                    <p class="text-[15px] font-medium leading-relaxed text-green-800">
-                        ชื่อบัญชี <span class="
+            <div class="p-4 space-y-4">
+                
+                <div class="virtual-card bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-[24px] p-5 cursor-pointer border border-yellow-300" onclick="copyText('096-862-7749')">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-white font-bold tracking-wider">𝘞𝘢𝘭𝘭𝘦𝘵 𓏬</span>
+                        <span class="bg-white/20 text-white text-[10px] px-2 py-1 rounded-full">คัดลอก</span>
+                    </div>
+                    <div class="text-white font-bold text-[22px] tracking-widest">096-862-7749</div>
+                    <div class="text-white/90 text-sm mt-1">⋆˙⟡ ชื่อบช: เมธาวี รัตนภาค</div>
+                </div>
+
+                <div class="text-center text-green-300 font-bold">-ˋˏ✄┈┈┈┈┈┈┈┈┈┈</div>
+
+                <div class="virtual-card bg-gradient-to-br from-green-500 to-green-600 rounded-[24px] p-5 cursor-pointer border border-green-400" onclick="copyText('173-1-26287-6')">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-white font-bold tracking-wider">ꕀ 𝘒 𝘗𝘭𝘶𝘴 𓏬</span>
+                        <span class="bg-white/20 text-white text-[10px] px-2 py-1 rounded-full">คัดลอก</span>
+                    </div>
+                    <div class="text-white font-bold text-[22px] tracking-widest">173-1-26287-6</div>
+                    <div class="text-white/90 text-sm mt-1">⋆˙⟡ ชื่อบช: เมธาวี รัตนภาค</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            setTimeout(() => toast.style.opacity = '0', 2000);
+        }
+    </script>
+</body>
+</html>
